@@ -2,7 +2,7 @@
 
 Health Basics Tracker is a web project for tracking personal health information.
 
-**Project status** — Initial scaffold. You can install and inspect the server dependencies. The client, API, and database schema are still empty, so there is no running application yet.
+**Project status** - The PostgreSQL schema and initial migration are ready. The client and API entry points are still empty.
 
 ## Set up the server
 
@@ -16,7 +16,22 @@ npm ls --depth=0
 
 `npm ci` installs the versions recorded in the lockfile. The last command lists the installed packages, including Express, Prisma, and the PostgreSQL driver.
 
-You can complete these steps without a database. The environment templates are empty, and the server does not read any configuration yet.
+The Prisma CLI, client, and PostgreSQL adapter are pinned to `7.10.1`. Keep `package-lock.json` in version control so `npm ci` installs the same dependency tree on each machine.
+
+## Configure PostgreSQL
+
+From `server/`, create `.env` from [.env.example](server/.env.example) only if it does not already exist. Set `DATABASE_URL` to your PostgreSQL database. If you use `SHADOW_DATABASE_URL` for development migrations, point it at a separate disposable database. Prisma can reset the shadow database.
+
+[prisma.config.ts](server/prisma.config.ts) configures the Prisma CLI. The backend uses JavaScript. Validate the schema and generate the client with
+
+```sh
+npx prisma validate
+npx prisma generate
+```
+
+To apply the [initial migration](server/prisma/migrations/20261223000000_init/migration.sql), confirm that `DATABASE_URL` points to the intended empty development database, then run `npx prisma migrate deploy`.
+
+Each user has a unique email and can record one reading per date and time slot (fasting, before a meal, after a meal, or bedtime). PostgreSQL stores the reading date as `DATE`. The migration enforces whole numbers from 40 through 600 mg/dL with an integer column and the `glucose_value_range` check. Users with readings cannot be deleted.
 
 ## Server commands
 
@@ -35,5 +50,5 @@ Run these commands from `server/`.
 | --- | --- |
 | [client/](client/) | Frontend scaffold with JSX entry files and a Vite configuration placeholder. The package manifest has no dependencies or scripts yet. |
 | [server/src/](server/src/) | Express application and server entry points, with directories for routes, controllers, services, and middleware. |
-| [server/prisma/](server/prisma/) | Placeholders for the PostgreSQL schema and seed script. |
+| [server/prisma/](server/prisma/) | PostgreSQL schema, migrations, and an empty seed script. |
 | [docs/](docs/) | Space for the [API reference](docs/API.md), architecture notes, and screenshots. |

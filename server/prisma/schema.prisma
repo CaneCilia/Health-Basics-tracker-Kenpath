@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int              @id @default(autoincrement())
+  email        String           @unique
+  passwordHash String
+  createdAt    DateTime         @default(now()) @db.Timestamptz(3)
+  readings     GlucoseReading[]
+}
+
+model GlucoseReading {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  /// SQL constraint glucose_value_range enforces 40–600 inclusive.
+  valueMgDl   Int
+  timeSlot    TimeSlot
+  readingDate DateTime @db.Date
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([userId, readingDate, timeSlot])
+}
+
+enum TimeSlot {
+  FASTING
+  BEFORE_MEAL
+  AFTER_MEAL
+  BEDTIME
+}

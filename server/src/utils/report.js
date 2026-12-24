@@ -1,3 +1,5 @@
+import { TimeSlot } from '@prisma/client'
+
 export function summarize(rows) {
   const values = rows.map(row => row.valueMgDl)
   const total = values.length
@@ -8,4 +10,10 @@ export function summarize(rows) {
     average: total ? Math.round(sum * 10 / total) / 10 : null,
     total,
   }
+}
+
+export function dailySlots(rows) {
+  const slots = Object.fromEntries(Object.values(TimeSlot).map(slot => [slot, null]))
+  for (const row of rows) slots[row.timeSlot] = row.valueMgDl
+  return slots
 }

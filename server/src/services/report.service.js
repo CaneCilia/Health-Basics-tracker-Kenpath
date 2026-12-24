@@ -1,6 +1,6 @@
 import { db } from '../config/database.js'
 import { dateOnly, reportRange } from '../utils/date.js'
-import { summarize } from '../utils/report.js'
+import { dailySlots, summarize } from '../utils/report.js'
 
 export async function getReport(userId, { type, date }) {
   const { start, end } = reportRange(type, date)
@@ -13,6 +13,7 @@ export async function getReport(userId, { type, date }) {
     type, date, startDate: dateOnly(start), endDate: dateOnly(end),
     ...summarize(rows),
   }
+  if (type === 'daily') report.slots = dailySlots(rows)
   if (!rows.length) report.message = 'No readings recorded for this period.'
   return report
 }

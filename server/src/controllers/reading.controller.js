@@ -24,3 +24,8 @@ export async function update(req, res) {
   const row = await readings.update(req.user.id, req.readingId, req.body)
   res.json({ reading: format(row) })
 }
+
+export async function remove(req, res) {
+  await readings.remove(req.user.id, req.readingId)
+  res.json({ message: 'Reading deleted.' })
+}

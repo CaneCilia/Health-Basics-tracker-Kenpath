@@ -20,3 +20,7 @@ export function get(userId, id) {
 export function update(userId, id, data) {
   return db.glucoseReading.update({ where: { id, userId }, data })
 }
+
+export function remove(userId, id) {
+  return db.glucoseReading.delete({ where: { id, userId } })
+}

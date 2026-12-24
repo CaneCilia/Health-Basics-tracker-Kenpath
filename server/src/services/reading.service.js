@@ -5,6 +5,7 @@ async function perform(operation) {
   try {
     return await operation
   } catch (error) {
+    if (error.code === 'P2002') throw new ApiError(409, 'A reading already exists for this date and time slot.')
     if (error.code === 'P2025') throw new ApiError(404, 'Reading not found.')
     throw error
   }

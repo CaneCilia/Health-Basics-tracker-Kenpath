@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import ReportFilters from '../components/reports/ReportFilters'
 import ReportSummary from '../components/reports/ReportSummary'
 import Result from '../components/common/Result'
 import { getReport } from '../services/report.service'
 import useData from '../hooks/useData'
 import { today, formatDate } from '../utils/date'
+const DailyChart = lazy(() => import('../components/reports/DailyChart'))
 function Period({ type, date }) {
   const state = useData(getReport, type, date)
   return (
@@ -18,6 +19,11 @@ function Period({ type, date }) {
               : ''}
           </h2>
           <ReportSummary report={report} />
+          {report.slots && report.total > 0 && (
+            <Suspense fallback={null}>
+              <DailyChart values={report.slots} />
+            </Suspense>
+          )}
         </>
       )}
     </Result>

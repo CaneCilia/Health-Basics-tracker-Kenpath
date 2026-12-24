@@ -13,3 +13,14 @@ if (!HTMLDialogElement.prototype.showModal) {
     this.open = false
   }
 }
+import { vi } from 'vitest'
+if (!globalThis.ResizeObserver) {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      disconnect() {}
+      unobserve() {}
+    },
+  )
+}

@@ -151,3 +151,17 @@ test('retries failed reading requests', async () => {
   await ui.click(await button('Try again'))
   await waitFor(() => expect(screen.getByText(/No readings yet/)).toBeVisible())
 })
+test('paginates reading history in groups of ten', async () => {
+  const readings = Array.from({ length: 11 }, (_, i) => ({
+    ...item,
+    id: i + 1,
+    valueMgDl: 100 + i,
+  }))
+  send.mockResolvedValueOnce({ user }).mockResolvedValue({ readings })
+  const ui = mount('/readings')
+  await ui.click(await button('Next'))
+  expect(screen.getByText('110')).toBeVisible()
+  expect(screen.queryByText('100')).toBeNull()
+  await ui.click(await button('Previous'))
+  expect(screen.getByText('100')).toBeVisible()
+})

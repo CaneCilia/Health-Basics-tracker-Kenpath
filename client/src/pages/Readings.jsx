@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import useData from '../hooks/useData'
 import { listReadings } from '../services/reading.service'
-import ReadingTable from '../components/readings/ReadingTable'
+import ReadingPages from '../components/readings/ReadingPages'
 import ReadingForm from '../components/readings/ReadingForm'
 import Button from '../components/common/Button'
 import Result from '../components/common/Result'
@@ -26,7 +26,7 @@ export default function Readings() {
       </div>
       <Alert success>{notice}</Alert>
       <Result state={state}>
-        {({ readings }) => <ReadingTable rows={readings} open={open} />}
+        {({ readings }) => <ReadingPages rows={readings} open={open} />}
       </Result>
       {modal && (
         <ReadingForm

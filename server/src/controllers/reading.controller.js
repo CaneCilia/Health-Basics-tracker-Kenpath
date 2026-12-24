@@ -19,3 +19,8 @@ export async function get(req, res) {
   const row = await readings.get(req.user.id, req.readingId)
   res.json({ reading: format(row) })
 }
+
+export async function update(req, res) {
+  const row = await readings.update(req.user.id, req.readingId, req.body)
+  res.json({ reading: format(row) })
+}

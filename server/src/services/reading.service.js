@@ -16,3 +16,7 @@ export function list(userId) {
 export function get(userId, id) {
   return db.glucoseReading.findUniqueOrThrow({ where: { id, userId } })
 }
+
+export function update(userId, id, data) {
+  return db.glucoseReading.update({ where: { id, userId }, data })
+}

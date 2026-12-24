@@ -83,7 +83,7 @@ export default function AuthLayout({ register = false }) {
             label="Email address"
             name="email"
             type="email"
-            placeholder="you@example.com"
+            placeholder="Enter your email address"
             autoComplete="email"
             required
           />

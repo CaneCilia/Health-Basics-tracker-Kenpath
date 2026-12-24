@@ -13,5 +13,6 @@ export async function getReport(userId, { type, date }) {
     type, date, startDate: dateOnly(start), endDate: dateOnly(end),
     ...summarize(rows),
   }
+  if (!rows.length) report.message = 'No readings recorded for this period.'
   return report
 }

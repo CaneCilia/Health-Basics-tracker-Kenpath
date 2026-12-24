@@ -38,6 +38,38 @@ Use an integer from 40 to 600 mg/dL and a valid YYYY-MM-DD date through today in
 
 Invalid input returns 400. An occupied date and slot returns 409. Missing readings and readings owned by another account both return 404.
 
+## Reports
+
+Send a bearer token with `GET /api/reports?type=daily&date=2026-12-24`. Both query parameters are required. Dates must be valid YYYY-MM-DD calendar dates through today in UTC. Invalid queries return 400 and missing or invalid tokens return 401.
+
+| Type | Inclusive period | Example for 2026-12-24 |
+| --- | --- | --- |
+| daily | Selected day | Dec 24 |
+| mtd | First day of the month through the selected day | Dec 1–24 |
+| monthly | Entire previous calendar month | Nov 1–30 |
+
+Example daily response for the authenticated account
+
+```json
+{
+  "report": {
+    "type": "daily",
+    "date": "2026-12-24",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-24",
+    "highest": 145,
+    "lowest": 95,
+    "average": 120,
+    "total": 3,
+    "slots": { "FASTING": 95, "BEFORE_MEAL": 145, "AFTER_MEAL": 120, "BEDTIME": null }
+  }
+}
+```
+
+Only daily reports include slots. Missing slots are null and excluded from statistics. Glucose values use mg/dL. The average is numeric and rounded to one decimal. Display it with `report.average?.toFixed(1) ?? '—'`.
+
+An empty period returns 200 with total 0, null highest, lowest and average, and a friendly message in `report.message`.
+
 ## Integration tests
 
 Set TEST_DATABASE_URL in the shell to a separate migrated PostgreSQL database before running `npm test`. The tests create random accounts and remove them on completion.

@@ -3,7 +3,6 @@ import { dateOnly, reportRange } from '../utils/date.js'
 import { summarize } from '../utils/report.js'
 
 export async function getReport(userId, { type, date }) {
-  if (type === 'monthly') throw new Error('Unsupported report type')
   const { start, end } = reportRange(type, date)
   // At most 31 days × four slots. One query keeps daily slots and statistics consistent.
   const rows = await db.glucoseReading.findMany({

@@ -1,9 +1,17 @@
 import { db } from '../config/database.js'
 import { ApiError } from '../utils/ApiError.js'
 
+async function perform(operation) {
+  try {
+    return await operation
+  } catch (error) {
+    if (error.code === 'P2025') throw new ApiError(404, 'Reading not found.')
+    throw error
+  }
+}
 
 export function create(userId, data) {
-  return db.glucoseReading.create({ data: { ...data, userId } })
+  return perform(db.glucoseReading.create({ data: { ...data, userId } }))
 }
 
 export function list(userId) {
@@ -14,13 +22,13 @@ export function list(userId) {
 }
 
 export function get(userId, id) {
-  return db.glucoseReading.findUniqueOrThrow({ where: { id, userId } })
+  return perform(db.glucoseReading.findUniqueOrThrow({ where: { id, userId } }))
 }
 
 export function update(userId, id, data) {
-  return db.glucoseReading.update({ where: { id, userId }, data })
+  return perform(db.glucoseReading.update({ where: { id, userId }, data }))
 }
 
 export function remove(userId, id) {
-  return db.glucoseReading.delete({ where: { id, userId } })
+  return perform(db.glucoseReading.delete({ where: { id, userId } }))
 }

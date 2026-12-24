@@ -5,3 +5,14 @@ import { ApiError } from '../utils/ApiError.js'
 export function create(userId, data) {
   return db.glucoseReading.create({ data: { ...data, userId } })
 }
+
+export function list(userId) {
+  return db.glucoseReading.findMany({
+    where: { userId },
+    orderBy: [{ readingDate: 'desc' }, { timeSlot: 'asc' }],
+  })
+}
+
+export function get(userId, id) {
+  return db.glucoseReading.findUniqueOrThrow({ where: { id, userId } })
+}

@@ -13,3 +13,16 @@ export async function register({ email, password }) {
     throw error
   }
 }
+
+// Keep bcrypt work comparable for unknown emails.
+const fallback = bcrypt.hash('unused', 12)
+
+export async function login({ email, password }) {
+  const account = await db.user.findUnique({
+    where: { email }, select: { ...fields, passwordHash: true },
+  })
+  const valid = await bcrypt.compare(password, account?.passwordHash ?? await fallback)
+  if (!account || !valid) throw new ApiError(401, 'Invalid email or password')
+  const { passwordHash, ...user } = account
+  return user
+}

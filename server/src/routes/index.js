@@ -1,3 +1,4 @@
+import { authRouter } from './auth.routes.js'
 import { Router } from 'express'
 import { db } from '../config/database.js'
 
@@ -10,3 +11,4 @@ router.get('/health', async (req, res) => {
     res.status(503).json({ status: 'unavailable' })
   }
 })
+router.use('/auth', authRouter)

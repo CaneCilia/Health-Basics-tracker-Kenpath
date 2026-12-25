@@ -1,24 +1,5 @@
-@'
-# Dependencies
 node_modules/
-
-# Environment variables
+dist/
 .env
 .env.*
 !.env.example
-
-# Build outputs
-dist/
-build/
-
-# Testing
-coverage/
-
-# Logs
-*.log
-
-# IDE and OS
-.vscode/
-.DS_Store
-Thumbs.db
-'@ | Set-Content .gitignore

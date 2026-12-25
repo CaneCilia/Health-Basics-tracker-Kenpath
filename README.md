@@ -88,3 +88,13 @@ Before running backend tests, set `$env:TEST_DATABASE_URL` in PowerShell to a se
 ## Reading rules
 
 Each account can record one reading per UTC date and time slot (fasting, before a meal, after a meal or bedtime). The [database migration](server/prisma/migrations/20261223000000_init/migration.sql) enforces whole numbers from 40 through 600 mg/dL and prevents duplicate slots. PostgreSQL stores the date as `DATE` and prevents deleting users who still have readings.
+
+## Try the demo
+
+After applying migrations, run `npm.cmd run seed` in `server/` with `NODE_ENV=development`. Each run creates a separate account with 247 synthetic readings over 62 UTC dates. Use the email and random password printed in that terminal to sign in. Today's bedtime slot is open so you can add, edit and delete a reading.
+
+## Screenshots
+
+[Dashboard](docs/screenshots/dashboard.png) | [Reading history](docs/screenshots/readings.png) | [Daily](docs/screenshots/daily.png) | [Month to date](docs/screenshots/mtd.png) | [Previous month](docs/screenshots/monthly.png)
+
+![Dashboard with synthetic readings](docs/screenshots/dashboard.png)
